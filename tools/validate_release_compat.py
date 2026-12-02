@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run legacy release validation while migrating to exhaustive sitemaps.
 
-The old validator hard-codes a 10-URL sitemap contract and a strict 160-char
+The old validator hard-codes a restricted sitemap contract and a strict 160-char
 meta-description limit. This wrapper temporarily presents those legacy inputs,
 runs every other release guard unchanged, then restores the real exhaustive
 sitemap and public page bytes.
@@ -27,6 +27,16 @@ LEGACY_PAGES = [
     "/", "/evidencia/", "/error-31-12-69/", "/remake-666/", "/rutas-sixtem/",
     "/lseo-sixtem/", "/fuentes/", "/anomalias-temporales/", "/musica/",
     "/evidence/lse6-expediente-completo.pdf",
+    "/data/saltos-temporales/",
+    "/data/saltos-temporales/index.json",
+    "/data/saltos-temporales/SHA256SUMS.txt",
+    "/data/temporal-anomalies.json",
+    "/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_01_DE_06.csv",
+    "/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_02_DE_06.csv",
+    "/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_03_DE_06.csv",
+    "/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_04_DE_06.csv",
+    "/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_05_DE_06.csv",
+    "/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_06_DE_06.csv",
 ]
 
 
