@@ -637,7 +637,7 @@ def write_archive_doors(slots_by_group: dict[str, list[dict[str, Any]]]) -> None
             gallery_section = '<section class="door-section" aria-labelledby="gallery-title"><h2 id="gallery-title">Archivo visual relacionado</h2><div class="gallery">' + "".join(gallery) + "</div></section>"
         privacy_note = ""
         if slug == "anomalias-temporales":
-            privacy_note = '<div class="signal-box"><strong>ESTADO DE PUBLICACIÓN</strong><p>Los CSV conservan todos sus registros y sólo normalizan EOL a CRLF. Siguen descargables: noindex controla descubrimiento en buscadores; no equivale a privacidad ni a control de acceso.</p></div>'
+            privacy_note = '<div class="signal-box"><strong>ESTADO DE PUBLICACIÓN</strong><p>Los CSV conservan todos sus registros y sólo normalizan EOL a CRLF. Siguen descargables y habilitados para rastreo e indexación.</p></div>'
 
         html = f'''<!doctype html>
 <html lang="es-MX">
@@ -1238,6 +1238,16 @@ def write_sitemaps(slots_by_group: dict[str, list[dict[str, Any]]]) -> None:
         (f"{SITE}/anomalias-temporales/", BUILD_DATE),
         (f"{SITE}/musica/", BUILD_DATE),
         (f"{SITE}/evidence/lse6-expediente-completo.pdf", RELEASE["pdf_lastmod"]),
+        (f"{SITE}/data/saltos-temporales/", BUILD_DATE),
+        (f"{SITE}/data/saltos-temporales/index.json", BUILD_DATE),
+        (f"{SITE}/data/saltos-temporales/SHA256SUMS.txt", BUILD_DATE),
+        (f"{SITE}/data/temporal-anomalies.json", BUILD_DATE),
+        (f"{SITE}/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_01_DE_06.csv", BUILD_DATE),
+        (f"{SITE}/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_02_DE_06.csv", BUILD_DATE),
+        (f"{SITE}/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_03_DE_06.csv", BUILD_DATE),
+        (f"{SITE}/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_04_DE_06.csv", BUILD_DATE),
+        (f"{SITE}/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_05_DE_06.csv", BUILD_DATE),
+        (f"{SITE}/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_06_DE_06.csv", BUILD_DATE),
     ]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, lastmod in urls:
@@ -1376,28 +1386,28 @@ def update_configs(slots_by_group: dict[str, list[dict[str, Any]]]) -> None:
         "\n/data/*\n"
         "  Cache-Control: public, max-age=300, stale-while-revalidate=86400\n"
         "\n/data/saltos-temporales/\n"
-        "  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet\n"
+        "  X-Robots-Tag: index, follow\n"
         "\n/data/*.json\n"
-        "  X-Robots-Tag: noindex, nofollow\n"
+        "  X-Robots-Tag: index, follow\n"
         "\n/data/saltos-temporales/*.json\n"
-        "  X-Robots-Tag: noindex, nofollow\n"
+        "  X-Robots-Tag: index, follow\n"
         "\n/data/saltos-temporales/*.csv\n"
-        "  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet\n"
+        "  X-Robots-Tag: index, follow\n"
         "\n/data/saltos-temporales/*.txt\n"
-        "  X-Robots-Tag: noindex, nofollow\n"
+        "  X-Robots-Tag: index, follow\n"
         "\n/data/saltos-temporales/*.py\n"
         "  X-Robots-Tag: noindex, nofollow\n"
         "\n/*.json\n"
         "  Cache-Control: public, max-age=300, stale-while-revalidate=86400\n"
-        "  X-Robots-Tag: noindex, nofollow\n"
+        "  X-Robots-Tag: index, follow\n"
         "\n/assets/data/*.json\n"
-        "  X-Robots-Tag: noindex, nofollow\n"
+        "  X-Robots-Tag: index, follow\n"
         "\n/docs/*\n"
         "  X-Robots-Tag: noindex, follow\n"
         "\n/tools/*\n"
         "  X-Robots-Tag: noindex, nofollow\n"
         "\n/site.webmanifest\n"
-        "  X-Robots-Tag: noindex, nofollow\n"
+        "  X-Robots-Tag: index, follow\n"
         "\n/*.xml\n"
         "  Cache-Control: public, max-age=300, stale-while-revalidate=86400\n"
         "\n/INTEGRITY.sha256\n"
@@ -1530,7 +1540,7 @@ Extensión documental de [LSE6.com]({CENTER}) preparada para GitHub y Cloudflare
 - 🧬 63 ranuras planeadas, {installed_total} imágenes instaladas y {missing_total} ranuras futuras.
 - ⚡ Sitemap principal + sitemap de imágenes.
 - ⏳ ANOMALÍAS TEMPORALES: cuatro campos del CSV real y evidencia por año.
-- 🧾 CSV ORIGINAL: 256,666 registros preservados en 6 partes descargables, noindex/nofollow y reconstruibles. Siguen siendo públicos hasta una decisión explícita de protección o redacción.
+- 🧾 CSV ORIGINAL: 256,666 registros preservados en 6 partes descargables, rastreables, indexables y reconstruibles. El contenido original permanece intacto.
 - ▶ 7 miniaturas oficiales enlazadas al canal @leydelsexto.
 - 551 páginas en PDF web canónico, texto buscable y 8 volúmenes de alta resolución.
 - El botón, la firma y las menciones visibles de LSE6.com abren el centro en una pestaña nueva sin cerrar LSE6.ORG.
@@ -1568,7 +1578,7 @@ python tools/rebuild_release.py
 python tools/validate_release.py
 ```
 
-El comando normal trabaja sin red y toma versión, fecha y Build ID de `data/release.json`; con las mismas entradas produce los mismos artefactos. Monta la portada, las ocho puertas HTML canónicas, ambos sitemaps, pulsos e integridad raw SHA-256. El sitemap principal conserva sólo nueve páginas HTML de destino y el PDF completo; CSV, JSON, TXT y manifiestos permanecen fuera de esa superficie.
+El comando normal trabaja sin red y toma versión, fecha y Build ID de `data/release.json`; con las mismas entradas produce los mismos artefactos. Monta la portada, las ocho puertas HTML canónicas, ambos sitemaps, pulsos e integridad raw SHA-256. El sitemap principal incluye las páginas canónicas y los recursos públicos del dataset (CSV, manifiesto, hashes y resumen JSON); la tarea de inventario amplía el sitemap con las demás superficies públicas.
 
 Para refrescar deliberadamente las miniaturas oficiales antes de construir:
 
@@ -1652,7 +1662,7 @@ Build: {BUILD_ID}
 - {SITE}/data/temporal-anomalies.json
 - {SITE}/data/saltos-temporales/index.json
 - {SITE}/data/saltos-temporales/SHA256SUMS.txt
-- {SITE}/data/saltos-temporales/ (índice técnico noindex/nofollow; los CSV continúan públicos)
+- {SITE}/data/saltos-temporales/ (índice técnico indexable; los CSV continúan públicos)
 - {SITE}/data/youtube-videos.json
 - {SITE}/assets/data/image-manifest.json
 
