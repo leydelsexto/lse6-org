@@ -10,7 +10,7 @@ Extensión documental de [LSE6.com](https://lse6.com/) preparada para GitHub y C
 - 🧬 63 ranuras planeadas, 57 imágenes instaladas y 6 ranuras futuras.
 - ⚡ Sitemap principal + sitemap de imágenes.
 - ⏳ ANOMALÍAS TEMPORALES: cuatro campos del CSV real y evidencia por año.
-- 🧾 CSV ORIGINAL: 256,666 registros preservados en 6 partes descargables, noindex/nofollow y reconstruibles. Siguen siendo públicos hasta una decisión explícita de protección o redacción.
+- 🧾 CSV ORIGINAL: 256,666 registros preservados en 6 partes descargables, rastreables, indexables y reconstruibles. El contenido original permanece intacto.
 - ▶ 7 miniaturas oficiales enlazadas al canal @leydelsexto.
 - 551 páginas en PDF web canónico, texto buscable y 8 volúmenes de alta resolución.
 - El botón, la firma y las menciones visibles de LSE6.com abren el centro en una pestaña nueva sin cerrar LSE6.ORG.
@@ -48,7 +48,7 @@ python tools/rebuild_release.py
 python tools/validate_release.py
 ```
 
-El comando normal trabaja sin red y toma versión, fecha y Build ID de `data/release.json`; con las mismas entradas produce los mismos artefactos. Monta la portada, las ocho puertas HTML canónicas, ambos sitemaps, pulsos e integridad raw SHA-256. El sitemap principal conserva sólo nueve páginas HTML de destino y el PDF completo; CSV, JSON, TXT y manifiestos permanecen fuera de esa superficie.
+El comando normal trabaja sin red y toma versión, fecha y Build ID de `data/release.json`; con las mismas entradas produce los mismos artefactos. Monta la portada, las ocho puertas HTML canónicas, ambos sitemaps, pulsos e integridad raw SHA-256. El sitemap principal incluye las páginas canónicas y los recursos públicos del dataset (CSV, manifiesto, hashes y resumen JSON); la tarea de inventario amplía el sitemap con las demás superficies públicas.
 
 Para refrescar deliberadamente las miniaturas oficiales antes de construir:
 
