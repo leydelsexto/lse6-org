@@ -54,29 +54,29 @@
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
 /data/saltos-temporales/
-  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  X-Robots-Tag: index, follow
 
 /data/*.json
-  X-Robots-Tag: noindex, nofollow
+  X-Robots-Tag: index, follow
 
 /data/saltos-temporales/*.json
-  X-Robots-Tag: noindex, nofollow
+  X-Robots-Tag: index, follow
 
 /data/saltos-temporales/*.csv
-  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  X-Robots-Tag: index, follow
 
 /data/saltos-temporales/*.txt
-  X-Robots-Tag: noindex, nofollow
+  X-Robots-Tag: index, follow
 
 /data/saltos-temporales/*.py
   X-Robots-Tag: noindex, nofollow
 
 /*.json
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
-  X-Robots-Tag: noindex, nofollow
+  X-Robots-Tag: index, follow
 
 /assets/data/*.json
-  X-Robots-Tag: noindex, nofollow
+  X-Robots-Tag: index, follow
 
 /docs/*
   X-Robots-Tag: noindex, follow
@@ -85,7 +85,7 @@
   X-Robots-Tag: noindex, nofollow
 
 /site.webmanifest
-  X-Robots-Tag: noindex, nofollow
+  X-Robots-Tag: index, follow
 
 /*.xml
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
