@@ -161,7 +161,7 @@
       "lede": "Un archivo técnico registra creación local, creación UTC, modificación local y modificación UTC. Esta puerta explica la estructura sin convertir cada fila cruda en una página de búsqueda.",
       "paragraphs": [
         "LSE6_SALTOS_TEMPORALES.csv contiene 256,666 registros y fue dividido en seis partes válidas para publicación. Cada parte conserva el mismo encabezado, un rango de filas y un hash SHA-256; juntas permiten reconstruir el original byte por byte.",
-        "Los CSV, manifiestos y hashes siguen disponibles como recursos técnicos, pero no pertenecen al sitemap principal. La puerta HTML concentra la explicación, el canonical y los enlaces rastreables. Una directiva noindex reduce su aparición como resultados separados; no vuelve privados los archivos descargables.",
+        "Los CSV, el manifiesto y los hashes son recursos públicos incluidos en el sitemap y habilitados para el rastreo y la indexación. La puerta HTML reúne la explicación, la referencia canónica y los enlaces a los archivos originales.",
         "El material crudo conserva rutas locales presentes en la fuente original. Los seis CSV mantienen exactamente los mismos 256,666 registros, campos, orden y URLs; este release canoniza únicamente sus finales de línea a CRLF para que los bytes publicados coincidan con los hashes raw verificables. No es una redacción ni un cambio de contenido lógico, y la superficie de privacidad debe revisarse antes de cualquier republicación futura."
       ],
       "facts": [
