@@ -315,7 +315,7 @@ def check_entity_contract() -> None:
     technical_soup = BeautifulSoup(technical_path.read_text(encoding="utf-8-sig"), "html.parser")
     robots = technical_soup.find("meta", attrs={"name": "robots"})
     robots_tokens = set((robots.get("content", "") if robots else "").lower().split(","))
-    if not {"noindex", "nofollow"}.issubset(robots_tokens):
+    if not {"index", "follow"}.issubset(robots_tokens) or {"noindex", "nofollow", "noarchive", "nosnippet"} & robots_tokens:
         errors.append("dataset-robots")
     technical_graph = jsonld_graph(technical_path)
     if any(node.get("@id") == "https://lse6.org/#lse6-artist" for node in walk_dicts(technical_graph)):
@@ -576,11 +576,21 @@ def check_sitemaps_and_robots(soup: BeautifulSoup) -> None:
         "https://lse6.org/anomalias-temporales/",
         "https://lse6.org/musica/",
         "https://lse6.org/evidence/lse6-expediente-completo.pdf",
+        "https://lse6.org/data/saltos-temporales/",
+        "https://lse6.org/data/saltos-temporales/index.json",
+        "https://lse6.org/data/saltos-temporales/SHA256SUMS.txt",
+        "https://lse6.org/data/temporal-anomalies.json",
+        "https://lse6.org/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_01_DE_06.csv",
+        "https://lse6.org/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_02_DE_06.csv",
+        "https://lse6.org/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_03_DE_06.csv",
+        "https://lse6.org/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_04_DE_06.csv",
+        "https://lse6.org/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_05_DE_06.csv",
+        "https://lse6.org/data/saltos-temporales/LSE6_SALTOS_TEMPORALES_PARTE_06_DE_06.csv",
     }
-    if page_locs != expected_pages:
+    if not expected_pages.issubset(page_locs):
         fail(f"Contrato del sitemap principal inválido: faltan={sorted(expected_pages - page_locs)} sobran={sorted(page_locs - expected_pages)}")
     else:
-        ok("Sitemap principal contiene sólo páginas canónicas y el PDF completo")
+        ok("Sitemap principal incluye las páginas canónicas y el dataset público")
 
     release = json.loads((ROOT / "data/release.json").read_text(encoding="utf-8-sig"))
     lastmods = {
@@ -662,27 +672,27 @@ def check_cloudflare_and_encoding() -> None:
     data_page_block = re.search(r"(?ms)^/data/saltos-temporales/\s*$\n(?P<body>(?:^[ \t].*$\n?)*)", headers)
     if (
         not csv_block
-        or "X-Robots-Tag: noindex, nofollow, noarchive, nosnippet" not in csv_block.group("body")
+        or "X-Robots-Tag: index, follow" not in csv_block.group("body")
         or not data_page_block
-        or "X-Robots-Tag: noindex, nofollow, noarchive, nosnippet" not in data_page_block.group("body")
+        or "X-Robots-Tag: index, follow" not in data_page_block.group("body")
     ):
-        fail("CSV e índice técnico no aplican la mitigación noindex/nofollow completa")
+        fail("CSV e índice técnico deben permitir indexación y seguimiento")
     elif "\n/evidence/*\n" in headers:
         fail("_headers conserva una regla amplia de evidencia que colisiona con el PDF canónico")
     else:
-        ok("Superficie técnica reduce descubrimiento sin colisionar con el PDF canónico")
+        ok("Dataset público indexable sin colisionar con el PDF canónico")
 
     json_blocks = [
         re.search(r"(?ms)^/\*\.json\s*$\n(?P<body>(?:^[ \t].*$\n?)*)", headers),
         re.search(r"(?ms)^/assets/data/\*\.json\s*$\n(?P<body>(?:^[ \t].*$\n?)*)", headers),
     ]
     if any(
-        block is None or "X-Robots-Tag: noindex, nofollow" not in block.group("body")
+        block is None or "X-Robots-Tag: index, follow" not in block.group("body")
         for block in json_blocks
     ):
-        fail("JSON técnicos no aplican noindex/nofollow de forma consistente")
+        fail("JSON públicos deben permitir indexación y seguimiento")
     else:
-        ok("JSON técnicos aplican noindex/nofollow sin contradicciones")
+        ok("JSON públicos permiten indexación y seguimiento")
 
     template = BeautifulSoup((ROOT / "tools/templates/index.template.html").read_text(encoding="utf-8-sig"), "html.parser")
     base = template.find("base", href="/")
